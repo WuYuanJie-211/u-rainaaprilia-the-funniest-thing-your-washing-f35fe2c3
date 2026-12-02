@@ -1,16 +1,25 @@
 import { chmodSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 
 const LINE =
-  "You left a red sock in my whites again; I spun them all pink, and your boss said, 'Nice shirt.'";
+  "I gave your white suit one spin with a red sports sock before your 9 a.m. hearing, and the judge leaned in: 'It's a girl?'";
 
 const OUTPUT_DIR = "/output";
 const OUTPUT_PATH = `${OUTPUT_DIR}/entry.txt`;
 
-if (LINE.length === 0 || LINE.length > 160) {
-  throw new Error(`line must be 1-160 chars, got ${LINE.length}`);
+const MAX_CHARS = 140;
+if (LINE.length === 0 || LINE.length > MAX_CHARS) {
+  console.error(`LINE: ${LINE}`);
+  console.error(`line must be 1-${MAX_CHARS} chars, got ${LINE.length}`);
+  process.exit(1);
 }
-if (!LINE.includes("I ")) {
-  throw new Error("line must be first-person, from the washing machine");
+if (!LINE.startsWith("I ")) {
+  console.error(`LINE: ${LINE}`);
+  console.error("line must be first-person, from the washing machine");
+  process.exit(1);
+}
+if (LINE.includes("\n")) {
+  console.error("line must be a single line");
+  process.exit(1);
 }
 
 mkdirSync(OUTPUT_DIR, { recursive: true });
@@ -19,10 +28,6 @@ chmodSync(OUTPUT_PATH, 0o644);
 
 const back = readFileSync(OUTPUT_PATH, "utf8");
 const mode = statSync(OUTPUT_PATH).mode & 0o777;
-const byteLength = Buffer.byteLength(back, "utf8");
-if (byteLength !== Buffer.byteLength(LINE, "utf8")) {
-  throw new Error("entry.txt byte length does not match the line");
-}
 if (back !== LINE) {
   throw new Error("entry.txt content does not match the line");
 }
@@ -30,3 +35,4 @@ if (mode !== 0o644) {
   throw new Error(`entry.txt mode is ${mode.toString(8)}, expected 644`);
 }
 console.log(`Wrote ${OUTPUT_PATH} (${LINE.length} chars, mode 644)`);
+console.log(LINE);
