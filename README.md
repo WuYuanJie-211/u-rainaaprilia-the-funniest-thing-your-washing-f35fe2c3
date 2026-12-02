@@ -4,8 +4,8 @@
 
 # The Funniest Thing Your Washing Machine Would Say
 
-One short first-person line from the washing machine itself, for the [make.fun bounty](https://make.fun/bounty/u-rainaaprilia-the-funniest-thing-your-washing-f35fe2c3): a red sock left in the whites, a spin that turns everything pink, and a boss who notices before you do.
+One short first-person line from the washing machine itself, for the [make.fun bounty](https://make.fun/bounty/u-rainaaprilia-the-funniest-thing-your-washing-f35fe2c3): a red sports sock left in the whites, one spin that turns a white suit pink, and a judge who asks the clerk about it before a 9am hearing.
 
-> You left a red sock in my whites again; I spun them all pink, and your boss said, 'Nice shirt.'
+> I gave your white suit one spin with a red sports sock before your 9am hearing, and the judge glanced at the clerk: 'Who's she in pink?'
 
-`main.ts` writes that line to `/output/entry.txt` and verifies the file byte-for-byte. The entry is 95 characters, smug about the wash, dramatic about the spin, and the humiliation lands at work — not in the laundry room.
+`main.ts` writes that line to `/output/entry.txt` and verifies the file byte-for-byte. The entry is 136 characters, smug about the wash, dramatic about the spin, and the humiliation lands in open court — the judge's own quoted question, not in the laundry room.

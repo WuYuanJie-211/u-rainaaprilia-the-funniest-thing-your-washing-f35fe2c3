@@ -1,7 +1,10 @@
 import { chmodSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 
+// Round 3: the judge's own quoted question does the damage in one step —
+// no lean-in, no inference hop; the clerk, the glance and "she in pink"
+// put the humiliation on the record in open court.
 const LINE =
-  "I gave your white suit one spin with a red sports sock before your 9 a.m. hearing, and the judge leaned in: 'It's a girl?'";
+  "I gave your white suit one spin with a red sports sock before your 9am hearing, and the judge glanced at the clerk: 'Who's she in pink?'";
 
 const OUTPUT_DIR = "/output";
 const OUTPUT_PATH = `${OUTPUT_DIR}/entry.txt`;
